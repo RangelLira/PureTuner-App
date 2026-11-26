@@ -104,7 +104,7 @@ export function AboutModal({ visible, onClose }: AboutModalProps) {
 
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Versão</Text>
-              <Text style={styles.infoValue}>1.1</Text>
+              <Text style={styles.infoValue}>1.2</Text>
             </View>
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Afinação padrão</Text>

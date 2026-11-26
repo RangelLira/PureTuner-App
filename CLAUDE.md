@@ -5,7 +5,7 @@ Montar acorde), escalas e campo harmônico. Pensado para o leigo: mostra
 como a música é formada e nunca engana. Projeto de portfólio, enxuto.
 
 - **Plataforma:** Android exclusivamente (React Native CLI 0.80, TypeScript)
-- **Pacote/ID:** `com.contestsoftware.puretuner` · versão **1.1 (versionCode 3)** na Play Store
+- **Pacote/ID:** `com.contestsoftware.puretuner` · versão **1.2 (versionCode 4)**
 - **Repositório:** `github.com/RangelLira/PureTuner-App` (público; `docs/` = site no GitHub Pages)
 - **Idioma do produto:** PT-BR, com cifra e graus do uso brasileiro
 

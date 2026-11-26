@@ -3,7 +3,7 @@
 O que mudou em cada versão publicada (ou preparada para publicação).
 `versionName` / `versionCode` ficam em `android/app/build.gradle`.
 
-## Não publicado (próxima versão)
+## 1.2 (versionCode 4) — 2026-11-18
 
 ### Alterado
 - **Ícone do app**: o diapasão em P ficou menor (de 81% para 58% da
