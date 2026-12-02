@@ -32,7 +32,18 @@ funcionais.
    arraste dentro desses componentes é deles; fora, troca de tela.
    Provável dependência nova (`react-native-pager-view`) — pedir antes.
 2. ⬜ **Revisão geral das telas** — mais enxutas, fáceis de entender.
-3. ⬜ **Layout em paisagem** — layout próprio, elementos reagrupados.
+3. ⬜ **Rotação de tela e acessibilidade (fonte grande)** (branch própria)
+   — relatos de 2026-12-02:
+   - **Fonte grande do sistema:** botões somem e o app "trava", porque as
+     telas não têm rolagem (regra "telas cabem sem rolagem" do
+     `CLAUDE.md`). Hoje nada limita a escala da fonte
+     (`maxFontSizeMultiplier`/`allowFontScaling` não usados).
+   - **Tela girada:** o app aceita paisagem sem layout para ela e fica um
+     caos.
+   - A decidir com o Rangel: rolagem como reserva quando não couber,
+     limite de escala por componente, layout próprio em paisagem
+     (elementos reagrupados) ou travar em retrato. Revisar a regra
+     "telas cabem sem rolagem" junto.
 4. ⬜ **Screenshots novas da Play Store** — com a aba Campo e o Montar
    acorde; subir junto o ícone novo (`logo/icone-512.png`); prints em `store/screenshots/`.
 
