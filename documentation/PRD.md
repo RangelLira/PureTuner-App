@@ -145,8 +145,9 @@ então é enxuto e as decisões técnicas são documentadas.
 ## Monetização e publicação
 
 - **Modelo:** gratuito, sem anúncios e sem compras no app.
-- **Lojas:** Google Play (`com.contestsoftware.puretuner`), versão 1.1
-  publicada em 29/10/2026.
+- **Lojas:** Google Play (`com.contestsoftware.puretuner`). Ainda **não
+  está em produção**: a versão 1.1 foi enviada ao teste fechado em
+  29/10/2026; a 1.2 está pronta para envio (ver `Roadmap.md`).
 - **Privacidade:** não coleta dados. Política em
   `docs/privacy.html`, publicada em
   https://rangellira.github.io/PureTuner-App/privacy.html.

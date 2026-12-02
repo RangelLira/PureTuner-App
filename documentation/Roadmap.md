@@ -7,14 +7,25 @@ Legenda: ⬜ a fazer · 🔧 em andamento · ⏸ bloqueado
 
 ## Estado atual
 
-13/11/2026 — versão 1.1 (versionCode 3) publicada. Afinador, Metrônomo,
-Acordes, Escalas e Campo Harmônico funcionais. Na `main`, ainda sem versão
-publicada (ver `Changelog.md` › Não publicado): Montar acorde, graus acima
-das notas, busca de acordes com grafias de cifra, ícone novo e textos do
-Sobre e do site atualizados.
+02/12/2026 — o app **nunca foi para produção**. A versão 1.1
+(versionCode 3) está só no **teste fechado** da Play Store, que não
+conseguiu nenhum testador. A versão 1.2 (versionCode 4) está pronta na
+`main` (Montar acorde, graus acima das notas, busca com grafias de cifra,
+ícone novo, Sobre e site atualizados — ver `Changelog.md`), mas ainda não
+foi enviada. Afinador, Metrônomo, Acordes, Escalas e Campo Harmônico
+funcionais.
 
 ## Próximas etapas
 
+0. ⬜ **Teste fechado com serviço de testadores → produção** — conta
+   pessoal criada depois de 13/11/2023: o Google exige, **por app**,
+   ≥ 12 testadores inscritos sem interrupção nos 14 dias antes de pedir
+   acesso à produção. Plano: enviar a 1.2 ao teste fechado e usar um
+   serviço de testadores pago (serviço A DEFINIR). Antes de contratar,
+   conferir: pessoas e aparelhos reais (sem emulador/bot), feedback por
+   escrito, reposição de quem sair. Folga de testadores (15+). Preparar
+   roteiro de teste por ferramenta e registrar o feedback recebido e o
+   que mudou por causa dele (é perguntado no pedido de produção).
 1. ⬜ **Navegar entre telas arrastando pro lado** (branch própria) — além
    da barra inferior. Conflita com gestos que já existem: disco do Campo
    e arraste horizontal no braço do Montar acorde. Regra proposta: o

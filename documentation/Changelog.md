@@ -1,6 +1,8 @@
 # Changelog — Pure Tuner
 
-O que mudou em cada versão publicada (ou preparada para publicação).
+O que mudou em cada versão. Até 02/12/2026 nenhuma chegou à produção:
+1.0 e 1.1 foram só para o teste fechado da Play Store; 1.2 ainda não foi
+enviada.
 `versionName` / `versionCode` ficam em `android/app/build.gradle`.
 
 ## 1.2 (versionCode 4) — 2026-11-18
@@ -88,7 +90,7 @@ O que mudou em cada versão publicada (ou preparada para publicação).
   círculo das quintas). O ícone da aba ativa fica laranja junto com o
   nome; os demais ficam cinza.
 
-## 1.0 (versionCode 1 e 2) — primeira publicação
+## 1.0 (versionCode 1 e 2) — primeira versão (teste fechado)
 
 - Afinador (autocorrelação com correção de oitava, agulha com física de
   mola, tela sempre acesa enquanto ouve).
