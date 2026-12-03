@@ -16,6 +16,7 @@ import {
   HarmonicFieldState,
   chordPitchClass,
 } from './src/screens/HarmonicFieldScreen';
+import { useBassOnTop } from './src/hooks/useBassOnTop';
 import { useLeftHanded } from './src/hooks/useLeftHanded';
 import { MetronomeScreen } from './src/screens/MetronomeScreen';
 import { DEFAULT_SCALES_STATE, ScalesScreen, ScalesState } from './src/screens/ScalesScreen';
@@ -54,6 +55,7 @@ export default function App() {
   // Preferência de canhoto: compartilhada por Acordes e Escalas (ambas usam
   // ShapeFretboard) e persistida em disco, ao contrário do estado acima.
   const { leftHanded, toggleLeftHanded } = useLeftHanded();
+  const { bassOnTop, toggleBassOnTop } = useBassOnTop();
 
   const updateChordsState = (patch: Partial<ChordsState>) =>
     setChordsState(prev => ({ ...prev, ...patch }));
@@ -75,6 +77,8 @@ export default function App() {
             onStateChange={updateChordsState}
             leftHanded={leftHanded}
             onToggleLeftHanded={toggleLeftHanded}
+            bassOnTop={bassOnTop}
+            onToggleBassOnTop={toggleBassOnTop}
           />
         );
       case 'scales':
@@ -84,6 +88,8 @@ export default function App() {
             onStateChange={updateScalesState}
             leftHanded={leftHanded}
             onToggleLeftHanded={toggleLeftHanded}
+            bassOnTop={bassOnTop}
+            onToggleBassOnTop={toggleBassOnTop}
           />
         );
       case 'harmonicField':

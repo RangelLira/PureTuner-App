@@ -16,6 +16,9 @@ import {
   chordSymbol,
   harmonicField,
   keySignature,
+  sectorForTonic,
+  solfege,
+  tonicOf,
 } from '../data/harmonicField';
 
 export interface HarmonicFieldState {
@@ -72,6 +75,15 @@ const DEGREE_ROLE: Record<string, string> = {
   VII: 'Dominante relativa',
 };
 
+// Grade do "Escolha o Tom": 12 tons em ordem cromática (Dó, Ré♭, Ré…),
+// com a mesma grafia do centro do disco (Sol♭, nunca Fá♯ — setor 6).
+function tonicGrid(mode: HarmonicMode) {
+  return Array.from({ length: 12 }, (_, pc) => {
+    const s = sectorForTonic(pc, mode);
+    return { sector: s, label: solfege(tonicOf(s, mode)) };
+  });
+}
+
 // Só a quantidade — as notas já aparecem no círculo e nos acordes.
 function signatureText(sector: number) {
   const { type, count } = keySignature(sector);
@@ -84,6 +96,8 @@ export function HarmonicFieldScreen({ state, onStateChange, onOpenChord }: Harmo
   const { sector, mode, sevenths } = state;
   const { width, height } = useWindowDimensions();
   const [modeModalVisible, setModeModalVisible] = useState(false);
+  const [tonicModalVisible, setTonicModalVisible] = useState(false);
+  const grid = useMemo(() => tonicGrid(mode), [mode]);
   const wheelSize = Math.min(width - 24, height * 0.36, 400);
 
   const field = useMemo(() => harmonicField(sector, mode), [sector, mode]);
@@ -103,6 +117,7 @@ export function HarmonicFieldScreen({ state, onStateChange, onOpenChord }: Harmo
         mode={mode}
         sevenths={sevenths}
         onSelect={handleSelect}
+        onCenterPress={() => setTonicModalVisible(true)}
       />
 
       <Text style={styles.signature}>{signatureText(sector)}</Text>
@@ -191,6 +206,51 @@ export function HarmonicFieldScreen({ state, onStateChange, onOpenChord }: Harmo
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
+
+      {/* Escolha o Tom — mesmo padrão (grade 4×3) da aba Acordes */}
+      <Modal
+        visible={tonicModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setTonicModalVisible(false)}
+      >
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
+          onPress={() => setTonicModalVisible(false)}
+        >
+          <TouchableOpacity style={styles.tonicModalCard} activeOpacity={1}>
+            <Text style={styles.modalTitle}>Escolha o Tom</Text>
+            <View style={styles.notesGrid}>
+              {grid.map(({ sector: s, label }) => {
+                const active = s === sector;
+                return (
+                  <TouchableOpacity
+                    key={s}
+                    style={[styles.noteGridChip, active && styles.noteGridChipActive]}
+                    onPress={() => {
+                      setTonicModalVisible(false);
+                      handleSelect(s);
+                    }}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={[styles.noteGridText, active && styles.noteGridTextActive]}>
+                      {label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <TouchableOpacity
+              style={styles.cancelButton}
+              onPress={() => setTonicModalVisible(false)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.cancelText}>Cancelar</Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
     </View>
   );
 }
@@ -205,16 +265,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.lightGray,
-    paddingTop: 56,
+    paddingTop: 64, // mesmo topo do Afinador/Metrônomo: títulos e "?" alinhados
     paddingHorizontal: 16,
     alignItems: 'center',
   },
   title: {
-    fontSize: 30,
+    fontSize: 32, // mesmo tamanho dos outros títulos
     fontWeight: '700',
     color: colors.secondary.darkBlue,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: 0, // 8 − 8 do paddingTop maior: o disco não desce
   },
   signature: {
     marginTop: 6,
@@ -328,6 +388,45 @@ const styles = StyleSheet.create({
   modeListTextActive: {
     color: colors.neutral.white,
     fontWeight: '700',
+  },
+  // Grade de tons: mesmos valores da aba Acordes (ChordsScreen).
+  tonicModalCard: {
+    backgroundColor: colors.neutral.white,
+    borderRadius: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 24,
+    width: '86%',
+    alignItems: 'center',
+  },
+  notesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    width: 254, // exatamente 4 colunas (4×56 + 3×10)
+    justifyContent: 'flex-start',
+    marginBottom: 20,
+  },
+  noteGridChip: {
+    width: 56,
+    height: 46,
+    borderRadius: 12,
+    backgroundColor: colors.neutral.lightGray,
+    borderWidth: 1.5,
+    borderColor: '#D0D0D0',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noteGridChipActive: {
+    backgroundColor: colors.secondary.darkBlue,
+    borderColor: colors.secondary.darkBlue,
+  },
+  noteGridText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.secondary.darkBlue,
+  },
+  noteGridTextActive: {
+    color: colors.neutral.white,
   },
   cancelButton: {
     paddingVertical: 12,

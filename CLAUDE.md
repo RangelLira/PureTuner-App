@@ -64,10 +64,11 @@ Toda a documentação está em `documentation/`.
 | `UserFlow.md` | mexer em navegação, gestos, modais ou jornada (Montar acorde, disco do Campo, tap tempo) |
 | `StyleGuide.md` | mexer em qualquer coisa visual (cores, layout fixo das telas, ícone) |
 | `TechSpec.md` | mexer em arquitetura, pipeline de áudio, metrônomo, busca, Campo, build/release, **armadilhas**, ou antes de adicionar dependência |
-| `DataModel.md` | não se aplica: a única coisa salva é a preferência de canhoto (`@puretuner/leftHanded`, ver TechSpec) |
+| `DataModel.md` | não se aplica: só duas preferências salvas: canhoto e orientação das cordas (`@puretuner/leftHanded`, `@puretuner/bassOnTop`, ver TechSpec) |
 | `Roadmap.md` | começar uma tarefa nova (ver o que vem a seguir) |
 | `Decisions.md` | antes de propor mudança de rumo (a decisão pode já existir) |
 | `Changelog.md` | precisar saber o que mudou e quando |
+| `TextosDoApp.md` | revisar ou mudar textos da interface (lista de todos, por tela — regerar ao mudar textos) |
 | `archive/` | só para histórico (especificação inicial, plano antigo de Escalas) |
 
 ## Arquivos fora do código

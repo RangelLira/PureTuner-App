@@ -21,7 +21,7 @@ ficam o arquivo, a intenção e as regras de uso.
 | Token | Valor | Uso |
 |---|---|---|
 | `primary.orange` | `#FF6B35` | ações principais (Iniciar, Próxima), tônica, aba ativa, tom selecionado no Campo |
-| `secondary.darkBlue` | `#2C3E50` | títulos, chips (escala, Buscar/Montar, compasso, subdivisão, acordes do Campo), notas que não são a tônica |
+| `secondary.darkBlue` | `#2C3E50` | títulos, chips (escala, Buscar acorde, compasso, subdivisão, acordes do Campo), notas que não são a tônica |
 | `neutral.mediumGray` | `#7F8C8D` | subtítulos, texto de apoio, abas inativas |
 | `neutral.lightGray` | `#ECF0F1` | divisórias e fundos de controles |
 | `neutral.white` | `#FFFFFF` | fundo; texto sobre os chips |
@@ -36,6 +36,8 @@ sem cor por função (D-014).
 Fonte nativa do sistema. Tamanhos ficam nos `StyleSheet` de cada tela.
 Títulos de tela são centralizados no topo ("Afinador", "Metrônomo"…), com
 subtítulo cinza quando a tela tem estado (Afinador, Metrônomo).
+Todas as telas começam com `paddingTop: 64` e título 32/700, alinhado
+com o botão "?" (`top: 64` em `App.tsx`) — ao criar tela, manter igual.
 
 ## Espaçamento e layout
 
@@ -43,7 +45,13 @@ subtítulo cinza quando a tela tem estado (Afinador, Metrônomo).
 - **Acordes e Escalas** seguem a mesma ordem: círculo de tom → chip →
   chips de notas (com o grau acima) → texto de altura fixa
   (`height: 76`, `numberOfLines={4}`, para o braço não "pular" entre
-  telas) → braço → `n / total` + chip Canhoto/Destro → Anterior / Próxima.
+  telas) → braço → linha `n / total` (centro, 16/700 azul, como os dois controles)
+  com `Orientação ↑/↓` à esquerda (`ORIENTATION_TOGGLE_LEFT`) e
+  `Destro`/`Canhoto` em texto
+  azul à direita, em posição fixa (`HAND_TOGGLE_RIGHT`, a mesma
+  no destro e no canhoto; absoluto: não desloca o contador) → Anterior /
+  Próxima. O chip de Acordes (Buscar acorde) e o de Escalas têm o mesmo
+  tamanho e espaço (12 pt abaixo).
 - **Botão principal no rodapé** (Iniciar do Afinador e do Metrônomo; Tipo
   de campo no Campo; Anterior / Próxima): todos na mesma posição e no
   mesmo padrão. O tamanho do círculo do Campo (`height * 0.36`) foi
@@ -74,6 +82,10 @@ subtítulo cinza quando a tela tem estado (Afinador, Metrônomo).
 - **Onde está:** `src/components/NoteChips.tsx`.
 - **Regras:** grau acima de cada nota, em notação brasileira (T, 2M, 3m,
   3M, 4J, 5d, 5J, 5A, 6M, 7m, 7M, 9M, 11J…).
+- Todos os chips com a **mesma largura**, calculada para 7 notas (máximo
+  de Escalas e Acordes) caberem numa linha, com espaço para a grafia mais
+  longa (`F##`, `Bbb`); até 44 pt. Nota centralizada no chip; linha
+  centralizada, sem quebra.
 
 ### Modais de escolha
 - Abertos por chip ou botão. Grade 4 × 3 para tom e lista para

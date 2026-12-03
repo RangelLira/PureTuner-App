@@ -21,6 +21,7 @@ Barra inferior (5 abas, abre no Afinador)
  │    ├── modal de tom
  │    └── modal de escala (lista das 16)
  └── Campo Harmônico
+      ├── modal de tom (toque no centro do disco)
       └── modal Tipo de campo
 Botão "?" (todas as abas) → modal Sobre
 ```
@@ -61,9 +62,9 @@ padrão do sistema.
 
 ### Acordes
 - **Objetivo:** ver como tocar um acorde e do que ele é feito.
-- **Layout:** círculo do tom → [Buscar acorde | Montar acorde] → chips de
-  notas com grau → texto do acorde → braço → `n / total` + chip
-  Canhoto/Destro → Anterior / Próxima.
+- **Layout:** círculo do tom → Buscar acorde → chips de notas com grau →
+  texto do acorde → braço → linha com `Orientação ↑/↓` (esquerda),
+  `n / total` (centro) e `Destro`/`Canhoto` (direita) → Anterior / Próxima.
 - **Ações:**
   | Ação | Resultado |
   |---|---|
@@ -72,7 +73,8 @@ padrão do sistema.
   | escolher um resultado | mostra o acorde com a grafia digitada |
   | Anterior / Próxima | percorre os até 5 shapes |
   | Canhoto / Destro | espelha o braço (salvo no aparelho) |
-  | Montar acorde | entra no modo de montagem (abaixo) |
+  | Orientação ↑ / ↓ | Mi grave embaixo (↑, padrão) ou em cima (↓) (salvo no aparelho) |
+  | Buscar acorde › "Montar meu acorde" (acima do Cancelar) | entra no modo de montagem (abaixo) |
 
 #### Modo Montar acorde
 - Somem o `n / total` e o texto do acorde, que dá lugar às instruções dos
@@ -106,7 +108,7 @@ padrão do sistema.
 - **Layout:** igual ao de Acordes, com um chip longo de escala no lugar
   dos botões de busca.
 - **Ações:** círculo do tom (modal); chip de escala (modal com as 16);
-  Anterior / Próxima pelos 5 shapes; Canhoto / Destro.
+  Anterior / Próxima pelos 5 shapes; Canhoto / Destro; Orientação ↑ / ↓.
 
 ### Campo Harmônico
 - **Objetivo:** ver os acordes de um tom e a função de cada um.
@@ -116,6 +118,7 @@ padrão do sistema.
   | arrastar o disco | gira e encaixa no setor mais próximo |
   | toque num setor do aro externo | gira até ele, no campo maior |
   | toque num setor do aro do meio | gira até ele, no campo menor |
+  | toque no centro do disco (nome do tom) | modal Escolha o Tom — mesma grade 4×3 da aba Acordes, com a grafia do disco; mantém o modo atual e gira até o tom |
   | toque num acorde da lista | abre a aba Acordes nesse acorde |
   | botão Tipo de campo | modal: Maior, Maior com Sétima, Menor Natural, Menor Natural com Sétima |
 - **Conteúdo:** a janela fixa no topo mostra os 7 acordes (tétrades na
@@ -146,7 +149,7 @@ padrão do sistema.
 2. Escolhe a linha e percorre os shapes com Anterior / Próxima.
 
 ### J4 — Descobrir que acorde é esse
-1. Em Acordes → Montar acorde → marca as notas no braço.
+1. Em Acordes → Buscar acorde → Montar meu acorde → marca as notas no braço.
 2. O círculo mostra o nome assim que as notas formam um acorde →
    Concluir mostra outras formas de tocar o mesmo acorde.
 

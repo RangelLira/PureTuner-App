@@ -3,6 +3,7 @@ import {
   FieldChord,
   harmonicField,
   keySignature,
+  sectorForTonic,
   sectorMajorKey,
   tonicOf,
   wheelLabels,
@@ -101,5 +102,28 @@ describe('keySignature', () => {
     const sig = keySignature(sector);
     expect(sig.count).toBe(Math.abs(alteration));
     expect(sig.type).toBe(alteration > 0 ? 'sharp' : alteration < 0 ? 'flat' : null);
+  });
+});
+
+// Escolha o Tom (grade do Campo): cada classe de altura leva ao setor cujo
+// tom, no modo atual, soa como ela — e os 12 setores aparecem uma vez só.
+describe('sectorForTonic', () => {
+  const PCS = Array.from({ length: 12 }, (_, pc) => pc);
+
+  it.each(['major', 'minor'] as const)('o tom do setor tem a classe pedida (%s)', mode => {
+    PCS.forEach(pc => {
+      expect(Note.chroma(tonicOf(sectorForTonic(pc, mode), mode))).toBe(pc);
+    });
+  });
+
+  it.each(['major', 'minor'] as const)('cobre os 12 setores sem repetir (%s)', mode => {
+    expect(new Set(PCS.map(pc => sectorForTonic(pc, mode))).size).toBe(12);
+  });
+
+  it('exemplos: Dó maior = 0, Lá menor = 0, Mi menor = 1, Fá♯/Sol♭ maior = 6', () => {
+    expect(sectorForTonic(0, 'major')).toBe(0);
+    expect(sectorForTonic(9, 'minor')).toBe(0);
+    expect(sectorForTonic(4, 'minor')).toBe(1);
+    expect(sectorForTonic(6, 'major')).toBe(6);
   });
 });

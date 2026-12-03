@@ -106,6 +106,10 @@ react-native-audio-record (PCM base64)
   semitom.
 - **Canhoto:** `ShapeFretboard` aplica `mx(x) = leftHanded ? SVG_W - x : x`
   a toda coordenada X.
+- **Orientação (D-022):** `stringRow(idx, bassOnTop)` dá a linha de cada
+  corda (inverte com o grave em cima). É a própria inversa, então o
+  `BuilderFretboard` usa a mesma função para converter o toque em corda.
+  Pestana: min/max dos **Y**, não dos índices.
 - **Montar acorde:**
   - as regras ficam em `chordBuilder.ts`, o nome vem de `analyzeChord`;
   - o estado fica em `ChordsState`: `draft` (montagem em andamento),
@@ -146,7 +150,7 @@ react-native-audio-record (PCM base64)
 - `react-native-keep-awake`: mantém a tela acesa enquanto o afinador
   escuta (`useTuner.ts`).
 - `@react-native-async-storage/async-storage`: única persistência
-  (`@puretuner/leftHanded`).
+  (`@puretuner/leftHanded` e `@puretuner/bassOnTop`, via `usePersistedFlag`).
 
 ## Testes
 

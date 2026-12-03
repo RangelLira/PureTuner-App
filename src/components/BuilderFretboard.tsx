@@ -7,6 +7,7 @@ import {
   PAD_TOP,
   STR_H,
   STRING_ORDER,
+  stringRow,
   SVG_W,
   ShapeFretboard,
 } from './ShapeFretboard';
@@ -39,15 +40,16 @@ interface Props {
   state: ChordBuilderState;
   onChange: (next: ChordBuilderState) => void;
   leftHanded: boolean;
+  bassOnTop: boolean;
 }
 
-export function BuilderFretboard({ state, onChange, leftHanded }: Props) {
+export function BuilderFretboard({ state, onChange, leftHanded, bassOnTop }: Props) {
   // Pestana em andamento (durante o arraste), desenhada antes de confirmar.
   const [preview, setPreview] = useState<{ fret: number; strings: StringKey[] } | null>(null);
 
   // O PanResponder é criado uma vez; refs dão a ele o estado/props atuais.
-  const live = useRef({ state, onChange, leftHanded });
-  live.current = { state, onChange, leftHanded };
+  const live = useRef({ state, onChange, leftHanded, bassOnTop });
+  live.current = { state, onChange, leftHanded, bassOnTop };
 
   const responder = useMemo(() => {
     let start = { x: 0, y: 0 };
@@ -55,8 +57,11 @@ export function BuilderFretboard({ state, onChange, leftHanded }: Props) {
     let startWindow = 1;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
-    const stringAt = (y: number) =>
-      STRING_ORDER[Math.max(0, Math.min(5, Math.round((y - PAD_TOP) / STR_H)))] as StringKey;
+    // Linha tocada → corda; stringRow é a própria inversa (desfaz o grave em cima).
+    const stringAt = (y: number) => {
+      const row = Math.max(0, Math.min(5, Math.round((y - PAD_TOP) / STR_H)));
+      return STRING_ORDER[stringRow(row, live.current.bassOnTop)] as StringKey;
+    };
 
     const cellAt = (x: number, y: number): Cell => {
       const sx = live.current.leftHanded ? SVG_W - x : x; // desfaz o espelho do canhoto
@@ -151,6 +156,7 @@ export function BuilderFretboard({ state, onChange, leftHanded }: Props) {
           barres={barres}
           mutedStrings={drawing.muted}
           leftHanded={leftHanded}
+          bassOnTop={bassOnTop}
           windowStart={state.windowStart}
         />
       </View>

@@ -81,6 +81,7 @@ então é enxuto e as decisões técnicas são documentadas.
   exatamente as notas do acorde (testado).
 
 ### F4 — Montar acorde (dentro de Acordes)
+- **Acesso:** Buscar acorde › "Montar meu acorde".
 - **O que faz:** o usuário marca notas no braço e o app mostra as notas,
   os graus e o nome do acorde formado, inclusive inversões ("C/E").
 - **Regras de negócio:**
@@ -105,7 +106,9 @@ então é enxuto e as decisões técnicas são documentadas.
 ### F6 — Campo Harmônico
 - **O que faz:** círculo das quintas giratório, com uma janela fixa que
   mostra os 7 acordes do tom. O campo pode ser maior ou menor natural, com
-  ou sem sétima, e cada acorde mostra o grau e a função harmônica.
+  ou sem sétima, e cada acorde mostra o grau e a função harmônica. O tom
+  se escolhe girando o disco, tocando num setor ou tocando no centro, que
+  abre a mesma grade "Escolha o Tom" da aba Acordes.
 - **Regras de negócio:**
   - o setor 6 é sempre Sol♭;
   - menor é sempre o menor natural;
@@ -117,9 +120,10 @@ então é enxuto e as decisões técnicas são documentadas.
 - **Critério de aceite:** os 12 campos maiores e menores batem com a
   `@tonaljs/tonal` (testado).
 
-### F7 — Modo canhoto
-- **O que faz:** espelha os diagramas do braço em Acordes e Escalas. É a
-  única preferência salva no aparelho.
+### F7 — Modo canhoto e orientação das cordas
+- **O que faz:** Canhoto espelha os diagramas do braço em Acordes e
+  Escalas. Orientação (D-022) põe o Mi grave embaixo (padrão, ↑) ou em
+  cima (↓). São as duas únicas preferências salvas no aparelho.
 
 ### F8 — Sobre
 - **O que faz:** um modal no botão "?" com um resumo de cada ferramenta,

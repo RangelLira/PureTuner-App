@@ -12,7 +12,7 @@ import { Note } from '@tonaljs/tonal';
 import guitarData from '@tombatossals/chords-db/lib/guitar.json';
 import { BuilderFretboard } from '../components/BuilderFretboard';
 import { NoteChips } from '../components/NoteChips';
-import { FretboardBarre, ShapeFretboard } from '../components/ShapeFretboard';
+import { FretboardBarre, SVG_W, ShapeFretboard, HAND_TOGGLE_RIGHT, ORIENTATION_TOGGLE_LEFT } from '../components/ShapeFretboard';
 import { colors } from '../constants/colors';
 import { ChordAnalysis, analyzeChord, degreesFor, suffixIntervals } from '../data/chordAnalysis';
 import {
@@ -64,6 +64,8 @@ interface ChordsScreenProps {
   onStateChange: (patch: Partial<ChordsState>) => void;
   leftHanded: boolean;
   onToggleLeftHanded: () => void;
+  bassOnTop: boolean;
+  onToggleBassOnTop: () => void;
 }
 
 // Chave usada pelo dicionário @tombatossals/chords-db para cada tom.
@@ -210,7 +212,9 @@ const BUILD_INSTRUCTIONS =
   + 'Arraste na vertical para fazer pestana e para o lado para subir no braço. '
   + 'Segure uma nota para torná-la a tônica.';
 
-export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHanded }: ChordsScreenProps) {
+export function ChordsScreen({
+  state, onStateChange, leftHanded, onToggleLeftHanded, bassOnTop, onToggleBassOnTop,
+}: ChordsScreenProps) {
   const { tonic, suffixIdx, posIdx, typedName } = state;
   const draft = state.draft ?? null;
   const building = draft !== null;
@@ -377,9 +381,29 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
   const atFirst = custom ? showCustom : posIdx === 0;
   const atLast = !showCustom && posIdx >= totalPositions - 1;
 
+  const orientationToggle = (
+    <TouchableOpacity
+      style={styles.orientationToggle}
+      onPress={onToggleBassOnTop}
+      activeOpacity={0.6}
+      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+      accessibilityRole="button"
+      accessibilityLabel={bassOnTop ? 'Orientação: corda grave em cima. Tocar para pôr embaixo' : 'Orientação: corda grave embaixo. Tocar para pôr em cima'}
+    >
+      <Text style={styles.handToggleText}>{bassOnTop ? 'Orientação ↓' : 'Orientação ↑'}</Text>
+    </TouchableOpacity>
+  );
+
   const handChip = (
-    <TouchableOpacity style={styles.handChip} onPress={onToggleLeftHanded} activeOpacity={0.8}>
-      <Text style={styles.handChipText}>{leftHanded ? 'Canhoto' : 'Destro'}</Text>
+    <TouchableOpacity
+      style={styles.handToggle}
+      onPress={onToggleLeftHanded}
+      activeOpacity={0.6}
+      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+      accessibilityRole="button"
+      accessibilityLabel={leftHanded ? 'Canhoto: tocar para mudar para destro' : 'Destro: tocar para mudar para canhoto'}
+    >
+      <Text style={styles.handToggleText}>{leftHanded ? 'Canhoto' : 'Destro'}</Text>
     </TouchableOpacity>
   );
 
@@ -399,15 +423,10 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
         </Text>
       </TouchableOpacity>
 
-      {/* Buscar (dicionário) | Montar acorde (no braço) */}
-      <View style={styles.actionRow}>
-        <TouchableOpacity style={styles.searchChip} onPress={openSearchModal} activeOpacity={0.8}>
-          <Text style={styles.searchChipText}>Buscar acorde</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.searchChip} onPress={startBuilding} activeOpacity={0.8}>
-          <Text style={styles.searchChipText}>Montar acorde</Text>
-        </TouchableOpacity>
-      </View>
+      {/* Buscar acorde — o Montar acorde fica dentro do modal de busca */}
+      <TouchableOpacity style={styles.searchChip} onPress={openSearchModal} activeOpacity={0.8}>
+        <Text style={styles.searchChipText}>Buscar acorde</Text>
+      </TouchableOpacity>
 
       {/* Notas do acorde com o grau de cada uma acima */}
       <NoteChips notes={notes} degrees={degrees} />
@@ -419,9 +438,9 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
       {building ? (
         <>
           <View style={styles.fretboardContainer}>
-            <BuilderFretboard state={draft!} onChange={updateDraft} leftHanded={leftHanded} />
+            <BuilderFretboard state={draft!} onChange={updateDraft} leftHanded={leftHanded} bassOnTop={bassOnTop} />
           </View>
-          <View style={styles.indicatorRow}>{handChip}</View>
+          <View style={styles.indicatorRow}>{orientationToggle}{handChip}</View>
         </>
       ) : customDrawing ? (
         <>
@@ -432,10 +451,12 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
               barres={customDrawing.barres}
               mutedStrings={customDrawing.muted}
               leftHanded={leftHanded}
+              bassOnTop={bassOnTop}
               windowStart={fittingWindowStart(custom!)}
             />
           </View>
           <View style={styles.indicatorRow}>
+            {orientationToggle}
             <Text style={styles.shapeIndicator}>Personalizado</Text>
             {handChip}
           </View>
@@ -449,9 +470,11 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
               barres={fretboardData.barres}
               mutedStrings={fretboardData.muted}
               leftHanded={leftHanded}
+              bassOnTop={bassOnTop}
             />
           </View>
           <View style={styles.indicatorRow}>
+            {orientationToggle}
             <Text style={styles.shapeIndicator}>{posIdx + 1} / {totalPositions}</Text>
             {handChip}
           </View>
@@ -596,6 +619,16 @@ export function ChordsScreen({ state, onStateChange, leftHanded, onToggleLeftHan
               )}
             </ScrollView>
             <TouchableOpacity
+              style={styles.buildButton}
+              onPress={() => {
+                setSearchModalVisible(false);
+                startBuilding();
+              }}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.buildText}>Montar meu acorde</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
               style={styles.cancelButton}
               onPress={() => setSearchModalVisible(false)}
               activeOpacity={0.7}
@@ -613,7 +646,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.lightGray,
-    paddingTop: 56,
+    paddingTop: 64, // mesmo topo do Afinador/Metrônomo: títulos e "?" alinhados
     paddingHorizontal: 24,
     alignItems: 'center',
   },
@@ -622,7 +655,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.secondary.darkBlue,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: 8, // 16 − 8 do paddingTop maior: o resto da tela não desce
   },
   tonicButton: {
     width: 108,
@@ -645,18 +678,14 @@ const styles = StyleSheet.create({
     color: colors.secondary.darkBlue,
     textAlign: 'center',
   },
-  actionRow: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 12,
-    width: '100%',
-  },
+  // Mesmo tamanho e espaço do botão da escala em Escalas.
   searchChip: {
-    flex: 1, // os dois botões da linha com a mesma largura
-    paddingHorizontal: 12,
+    paddingHorizontal: 28,
     paddingVertical: 10,
     borderRadius: 24,
     backgroundColor: colors.secondary.darkBlue,
+    marginBottom: 12,
+    minWidth: '60%',
     alignItems: 'center',
   },
   searchChipText: {
@@ -679,27 +708,37 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     marginHorizontal: -24,
   },
+  // Linha do "1 / 5", com a largura do braço (SVG_W) e centralizada como
+  // ele: o contador fica no centro; Destro/Canhoto é só texto, à direita, com
+  // posição fixa à direita, igual nos dois modos (absoluto, não empurra
+  // o 1 / 5).
   indicatorRow: {
-    flexDirection: 'column',
+    width: SVG_W,
+    alignSelf: 'center',
+    minHeight: 24,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
     marginBottom: 8,
   },
+  // Contador e os dois controles da linha: mesma fonte e cor.
   shapeIndicator: {
-    fontSize: 14,
-    color: colors.neutral.mediumGray,
-    fontWeight: '500',
-  },
-  handChip: {
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 16,
-    backgroundColor: colors.secondary.darkBlue,
-  },
-  handChipText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
-    color: colors.neutral.white,
+    color: colors.secondary.darkBlue,
+  },
+  orientationToggle: {
+    position: 'absolute',
+    left: ORIENTATION_TOGGLE_LEFT,
+  },
+  handToggle: {
+    position: 'absolute',
+    right: HAND_TOGGLE_RIGHT,
+  },
+  handToggleText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.secondary.darkBlue,
   },
   spacer: {
     flex: 1,
@@ -853,6 +892,16 @@ const styles = StyleSheet.create({
   scaleListTextActive: {
     color: colors.neutral.white,
     fontWeight: '700',
+  },
+  buildButton: {
+    paddingTop: 14,
+    paddingBottom: 4,
+    paddingHorizontal: 32,
+  },
+  buildText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.primary.orange,
   },
   cancelButton: {
     paddingVertical: 12,

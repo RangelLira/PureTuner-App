@@ -7,16 +7,19 @@ Legenda: ⬜ a fazer · 🔧 em andamento · ⏸ bloqueado
 
 ## Estado atual
 
-02/12/2026 — o app **nunca foi para produção**. A versão 1.1
+03/12/2026 — o app **nunca foi para produção**. A versão 1.1
 (versionCode 3) está só no **teste fechado** da Play Store, que não
-conseguiu nenhum testador. A versão 1.2 (versionCode 4) está pronta na
-`main` (Montar acorde, graus acima das notas, busca com grafias de cifra,
-ícone novo, Sobre e site atualizados — ver `Changelog.md`), mas ainda não
-foi enviada. Afinador, Metrônomo, Acordes, Escalas e Campo Harmônico
-funcionais.
+conseguiu nenhum testador. A versão 1.2 (versionCode 4) foi revisada no
+aparelho pelo Rangel e está **pronta para o mercado** (ver
+`Changelog.md`); o AAB foi gerado para o novo teste fechado. Afinador,
+Metrônomo, Acordes, Escalas e Campo Harmônico funcionais.
 
 ## Próximas etapas
 
+- ⬜ **Revisar os textos do app** — lista completa em
+  `documentation/TextosDoApp.md`. O Rangel quer enxugar e reescrever
+  alguns antes da versão final; aplicar tudo de uma vez (Sobre + site
+  juntos).
 0. ⬜ **Teste fechado com serviço de testadores → produção** — conta
    pessoal criada depois de 13/11/2023: o Google exige, **por app**,
    ≥ 12 testadores inscritos sem interrupção nos 14 dias antes de pedir
@@ -38,12 +41,11 @@ funcionais.
      telas não têm rolagem (regra "telas cabem sem rolagem" do
      `CLAUDE.md`). Hoje nada limita a escala da fonte
      (`maxFontSizeMultiplier`/`allowFontScaling` não usados).
-   - **Tela girada:** o app aceita paisagem sem layout para ela e fica um
-     caos.
-   - A decidir com o Rangel: rolagem como reserva quando não couber,
-     limite de escala por componente, layout próprio em paisagem
-     (elementos reagrupados) ou travar em retrato. Revisar a regra
-     "telas cabem sem rolagem" junto.
+   - **Tela girada:** resolvido de forma simples em 2026-12-03 — app
+     travado em retrato (D-020). Layout em paisagem só se um dia valer.
+   - A decidir com o Rangel: rolagem como reserva quando não couber ou
+     limite de escala por componente. Revisar a regra "telas cabem sem
+     rolagem" junto.
 4. ⬜ **Screenshots novas da Play Store** — com a aba Campo e o Montar
    acorde; subir junto o ícone novo (`logo/icone-512.png`); prints em `store/screenshots/`.
 

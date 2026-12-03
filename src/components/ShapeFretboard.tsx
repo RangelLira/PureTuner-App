@@ -20,6 +20,18 @@ const DOT_R = 11;
 const OPEN_CX = PAD_LEFT - DOT_R - 5;
 
 export const SVG_W = PAD_LEFT + N_SLOTS * FRET_W + PAD_RIGHT;
+
+// Recuo do Destro/Canhoto a partir da borda direita do braço: fixo (o
+// mesmo nos dois modos), escolhido pelo Rangel olhando no aparelho.
+export const HAND_TOGGLE_RIGHT = PAD_LEFT;
+// Orientação fica na ponta oposta da mesma linha.
+export const ORIENTATION_TOGGLE_LEFT = PAD_RIGHT;
+
+// Linha (0 = topo) em que a corda de índice `idx` de STRING_ORDER é
+// desenhada. Padrão: e no topo, E grave embaixo; bassOnTop inverte (D-022).
+export function stringRow(idx: number, bassOnTop?: boolean) {
+  return bassOnTop ? STRING_ORDER.length - 1 - idx : idx;
+}
 export const SVG_H = PAD_TOP + 5 * STR_H + PAD_BOT;
 
 export interface FretboardBarre {
@@ -33,16 +45,19 @@ interface Props {
   barres?: FretboardBarre[];
   mutedStrings?: string[];
   leftHanded?: boolean;
+  // Mi grave em cima (D-022). Padrão: Mi grave embaixo.
+  bassOnTop?: boolean;
   // Janela fixa de casas (Montar acorde): 1ª casa visível. Sem ela, a janela
   // é calculada pelo próprio shape. Com ela, a coluna de cordas soltas/
   // abafadas aparece sempre, mesmo longe da pestana do braço.
   windowStart?: number;
 }
 
-export function ShapeFretboard({ shape, tonicPC, barres, mutedStrings, leftHanded, windowStart }: Props) {
+export function ShapeFretboard({ shape, tonicPC, barres, mutedStrings, leftHanded, bassOnTop, windowStart }: Props) {
   // Espelhamento horizontal para canhotos: reflete qualquer X em torno do
-  // centro do canvas. A ordem vertical das cordas não muda — só o eixo dos
-  // trastes inverte (pestana à direita, tom sobe da direita pra esquerda).
+  // centro do canvas. O canhoto não muda a ordem vertical das cordas — só o
+  // eixo dos trastes inverte (pestana à direita, tom sobe da direita pra
+  // esquerda). A ordem vertical é a Orientação (bassOnTop, ver strY).
   const mx = (x: number) => (leftHanded ? SVG_W - x : x);
 
   const allFrets = Object.values(shape).flat();
@@ -61,7 +76,7 @@ export function ShapeFretboard({ shape, tonicPC, barres, mutedStrings, leftHande
     return PAD_LEFT + slot * FRET_W + FRET_W / 2;
   }
   function strY(idx: number) {
-    return PAD_TOP + idx * STR_H;
+    return PAD_TOP + stringRow(idx, bassOnTop) * STR_H;
   }
 
   return (
@@ -148,8 +163,10 @@ export function ShapeFretboard({ shape, tonicPC, barres, mutedStrings, leftHande
         const slot = b.fret - windowBase;
         if (slot < 0 || slot >= N_SLOTS) return null;
         const cx = mx(slotCX(slot));
-        const yFrom = strY(Math.min(...sis));
-        const yTo = strY(Math.max(...sis));
+        // min/max dos Y (não dos índices): com o grave em cima a ordem inverte.
+        const ys = sis.map(strY);
+        const yFrom = Math.min(...ys);
+        const yTo = Math.max(...ys);
         return (
           <Rect
             key={`barre${bi}`}

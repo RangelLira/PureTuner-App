@@ -236,3 +236,42 @@ decisão entrou.
     `screenshots/NN-tela.ext`);
   - `documentation/archive/` guarda os documentos superados.
 - **Motivo:** imagens e documentos velhos estavam soltos na raiz.
+
+## D-020 — Tela travada em retrato
+
+- **Data:** 2026-12-03
+- **Status:** ✅ Vigente
+- **Decisão:** `android:screenOrientation="portrait"` na `MainActivity`
+  (`AndroidManifest.xml`). O app não gira mais com o celular.
+- **Alternativas consideradas:** layout próprio para paisagem (fica para
+  a etapa de rotação e acessibilidade do Roadmap, se um dia valer a pena).
+- **Motivo:** decisão do Rangel: as telas não têm layout para paisagem e
+  ficavam um caos ao girar; melhor travar do que enviar a 1.2 quebrando.
+
+## D-021 — Centro do Campo mostra o tom em solfejo ("Dó maior")
+
+- **Data:** 2026-12-03
+- **Status:** ✅ Vigente
+- **Decisão:** o centro do disco do Campo continua com o nome do **tom**
+  em solfejo ("Dó maior", "Lá menor"), não em cifra ("C", "Am").
+- **Alternativas consideradas:** cifra no centro, como o círculo da aba
+  Acordes.
+- **Motivo:** cada tela nomeia o que representa: Acordes mostra um
+  **acorde** (cifra); Escalas e Campo mostram um **tom** (solfejo). Com
+  "C" no centro, o tom se confundiria com o acorde C do disco ao lado; o
+  leigo precisa ver que Dó maior é a tonalidade e C é o acorde I dela.
+  Estava assim desde a criação do Campo, sem registro; registrado após o
+  Rangel perguntar em 2026-12-03.
+
+## D-022 — Orientação das cordas escolhida pelo usuário
+
+- **Data:** 2026-12-03
+- **Status:** ✅ Vigente
+- **Decisão:** controle "Orientação ↑ / ↓" na linha do `n / total` (ponta
+  esquerda; Destro/Canhoto na direita), em Acordes, Escalas e Montar
+  acorde. **↑ (padrão)** = Mi grave embaixo, como sempre foi; **↓** = Mi
+  grave em cima. Salvo no aparelho (`@puretuner/bassOnTop`), como o canhoto.
+- **Alternativas consideradas:** manter só o grave embaixo.
+- **Motivo:** decisão do Rangel: houve comentário sobre padrão de notação
+  — cada pessoa aprendeu com uma orientação; o app deixa escolher a que
+  fica melhor para visualizar.

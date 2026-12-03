@@ -24,6 +24,9 @@ interface FifthsWheelProps {
   mode: HarmonicMode;
   sevenths: boolean;
   onSelect: (sector: number, mode?: HarmonicMode) => void;
+  // Toque no centro (nome do tom): abre o "Escolha o Tom", como o círculo
+  // do tom na aba Acordes.
+  onCenterPress?: () => void;
 }
 
 const STEP = 360 / SECTOR_COUNT;
@@ -83,7 +86,7 @@ function shortest(delta: number) {
   return delta - 360 * Math.round(delta / 360);
 }
 
-export function FifthsWheel({ size, sector, mode, sevenths, onSelect }: FifthsWheelProps) {
+export function FifthsWheel({ size, sector, mode, sevenths, onSelect, onCenterPress }: FifthsWheelProps) {
   const c = size / 2;
   const R = size / 2 - 2;
 
@@ -97,8 +100,8 @@ export function FifthsWheel({ size, sector, mode, sevenths, onSelect }: FifthsWh
   const [dragging, setDragging] = useState(false);
 
   // Callbacks lidos pelo PanResponder (criado uma vez só).
-  const propsRef = useRef({ onSelect, R, c });
-  propsRef.current = { onSelect, R, c };
+  const propsRef = useRef({ onSelect, onCenterPress, R, c });
+  propsRef.current = { onSelect, onCenterPress, R, c };
 
   // Mudança de setor vinda de fora (ex.: estado restaurado) — gira até ele.
   useEffect(() => {
@@ -157,6 +160,11 @@ export function FifthsWheel({ size, sector, mode, sevenths, onSelect }: FifthsWh
         const { R: RR } = propsRef.current;
         if (Math.abs(g.dx) < TAP_SLOP && Math.abs(g.dy) < TAP_SLOP) {
           const r = touchRadius(startX, startY);
+          if (r < RR * RING.inner[0] && propsRef.current.onCenterPress) {
+            settle(angleRef.current);
+            propsRef.current.onCenterPress();
+            return;
+          }
           if (r > RR || r < RR * RING.inner[0]) {
             settle(angleRef.current);
             return;

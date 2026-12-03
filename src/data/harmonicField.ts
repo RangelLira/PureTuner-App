@@ -37,6 +37,14 @@ export function mod12(n: number) {
   return ((n % SECTOR_COUNT) + SECTOR_COUNT) % SECTOR_COUNT;
 }
 
+// Setor do círculo cujo tom (no modo dado) tem essa classe de altura
+// (0 = Dó). Maior: cada setor sobe uma 5ª (7 semitons), e 7 é o próprio
+// inverso de 7 em mod 12. Menor: o tom é a relativa menor do setor
+// (+9 semitons), então o setor é 7·(pc − 9) ≡ 7·pc + 9.
+export function sectorForTonic(pc: number, mode: HarmonicMode) {
+  return mod12(7 * pc + (mode === 'major' ? 0 : 9));
+}
+
 export function sectorMajorKey(sector: number): string {
   return MAJOR_KEYS[mod12(sector)];
 }

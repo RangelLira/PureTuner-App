@@ -48,6 +48,10 @@ enviada.
   precisa do shift pro "C").
 
 ### Novo
+- **Orientação das cordas** (D-022), em Acordes, Escalas e Montar acorde:
+  "Orientação ↑" (padrão, Mi grave embaixo) ou "Orientação ↓" (Mi grave
+  em cima), à esquerda da linha do `1 / 5`; salva no aparelho. O `1 / 5`
+  ficou maior, na mesma fonte e cor dos controles.
 - **Montar acorde** (aba Acordes): o usuário marca notas no braço
   (toque, pestana arrastando na vertical, cordas soltas/abafadas, até a
   casa 15) e o app mostra as notas, o grau de cada uma e o nome do acorde
@@ -56,6 +60,27 @@ enviada.
   formatos convencionais do mesmo acorde; trocar o tom o transpõe.
 - **Graus acima das notas** em Acordes e Escalas, em notação brasileira
   (T, 3m, 3M, 5J, 7m, 7M…).
+
+### Corrigido e ajustado (2026-12-03, ainda dentro da 1.2 — não enviada)
+- **Tela travada em retrato** (D-020): o app aceitava paisagem sem ter
+  layout para ela e ficava desorganizado ao girar o celular.
+- **Acordes mais limpo**: um só botão, "Buscar acorde"; o Montar acorde
+  virou "Montar meu acorde" dentro da busca, acima do Cancelar.
+- **Destro/Canhoto** (Acordes e Escalas): deixou de ser chip e virou
+  texto maior à direita da linha do `1 / 5`, alinhado ao fim do braço,, que não mudou de lugar.
+- **Chips de notas** com largura igual, previstos para 7 notas e grafias
+  com ♭/♯ (até 3 caracteres), nota centralizada.
+- **Títulos alinhados**: Acordes, Escalas e Campo estavam 8 pt mais
+  altos que Afinador e Metrônomo (e o do Campo, menor). Agora todos na
+  mesma altura e tamanho, alinhados com o "?". Em Escalas, o espaço
+  abaixo do botão da escala ficou igual ao dos Acordes (12 pt).
+- **Campo: Escolha o Tom** — tocar no centro do disco abre a mesma grade
+  de tons da aba Acordes (padrão do app); mantém maior/menor e gira o
+  disco até o tom escolhido.
+- **Sobre**: a rolagem parava no meio e o contato (GitHub, e-mail,
+  privacidade) nunca aparecia. O card agora tem altura fixa, o texto rola
+  dentro dele até o fim com barra lateral visível, o "Fechar" fica fixo
+  no rodapé e tocar fora do card também fecha.
 
 ### Organização (sem efeito no app)
 - Documentação no padrão da Contest Software: `PRD.md`, `UserFlow.md`,

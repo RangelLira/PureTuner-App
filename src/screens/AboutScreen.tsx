@@ -2,11 +2,13 @@ import React from 'react';
 import {
   Linking,
   Modal,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { colors } from '../constants/colors';
@@ -39,6 +41,12 @@ interface AboutModalProps {
 }
 
 export function AboutModal({ visible, onClose }: AboutModalProps) {
+  // Altura do card em PIXELS, a partir da tela real. Altura em % não é
+  // respeitada dentro do Modal no Android: o card passava do fim da tela,
+  // cortava o contato e o botão Fechar, e a rolagem parecia travada.
+  const { height: windowHeight } = useWindowDimensions();
+  const cardHeight = Math.round(windowHeight * 0.78);
+
   return (
     <Modal
       visible={visible}
@@ -48,9 +56,19 @@ export function AboutModal({ visible, onClose }: AboutModalProps) {
       statusBarTranslucent
     >
       <View style={styles.overlay}>
-        <View style={styles.card}>
+        {/* Fundo escuro: tocar fora do card fecha. Fica ATRÁS do card (irmão,
+            não pai), para o toque no card e a rolagem não chegarem nele. */}
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Fechar Sobre"
+        />
+        <View style={[styles.card, { height: cardHeight }]}>
           <ScrollView
-            showsVerticalScrollIndicator={false}
+            style={styles.scrollArea}
+            showsVerticalScrollIndicator
+            persistentScrollbar
             contentContainerStyle={styles.scroll}
             bounces={false}
           >
@@ -63,7 +81,8 @@ export function AboutModal({ visible, onClose }: AboutModalProps) {
             <Text style={styles.body}>
               O Pure Tuner reúne num só lugar as ferramentas do dia a dia de estudo: afinador,
               metrônomo, acordes, escalas e campo harmônico. Tudo em português, pensado para
-              quem está aprendendo. Os diagramas do braço têm modo canhoto.
+              quem está aprendendo. Os diagramas do braço têm modo canhoto, e a corda grave
+              pode ficar embaixo ou em cima.
             </Text>
 
             <View style={styles.divider} />
@@ -84,8 +103,8 @@ export function AboutModal({ visible, onClose }: AboutModalProps) {
             <Text style={styles.sectionTitle}>Acordes</Text>
             <Text style={[styles.body, styles.toolGap]}>
               Busque o acorde do jeito que ele aparece na cifra (C7M, C7+, Cmaj7…) e veja até 5
-              formas de tocar, com as notas e o grau de cada uma. Em Montar acorde, marque as
-              notas no braço e o app diz qual acorde você formou.
+              formas de tocar, com as notas e o grau de cada uma. Na busca, em Montar meu acorde,
+              marque as notas no braço e o app diz qual acorde você formou.
             </Text>
 
             <Text style={styles.sectionTitle}>Escalas</Text>
@@ -95,9 +114,9 @@ export function AboutModal({ visible, onClose }: AboutModalProps) {
 
             <Text style={styles.sectionTitle}>Campo Harmônico</Text>
             <Text style={styles.body}>
-              Gire o círculo das quintas para ver os 7 acordes de cada tom, maior ou menor
-              natural, com ou sem sétima, e a função de cada um: tônica, subdominante ou
-              dominante.
+              Gire o círculo das quintas (ou toque no centro para escolher o tom) e veja os 7
+              acordes de cada tom, maior ou menor natural, com ou sem sétima, e a função de
+              cada um: tônica, subdominante ou dominante.
             </Text>
 
             <View style={styles.divider} />
@@ -173,8 +192,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.white,
     borderRadius: 24,
     width: '100%',
-    maxHeight: '82%',
+    // Altura fixa vem do componente (cardHeight). Com ela, o ScrollView
+    // (flex: 1) ocupa o espaço acima do botão Fechar e rola até o fim.
     overflow: 'hidden',
+  },
+  scrollArea: {
+    flex: 1,
   },
   scroll: {
     padding: 28,

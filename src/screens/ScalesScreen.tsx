@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 import { NoteChips } from '../components/NoteChips';
-import { ShapeFretboard } from '../components/ShapeFretboard';
+import { SVG_W, ShapeFretboard, HAND_TOGGLE_RIGHT, ORIENTATION_TOGGLE_LEFT } from '../components/ShapeFretboard';
 import { colors } from '../constants/colors';
 import { scaleDegrees } from '../data/chordAnalysis';
 import { SCALE_DESCRIPTIONS } from '../data/scaleDescriptions';
@@ -31,6 +31,8 @@ interface ScalesScreenProps {
   onStateChange: (patch: Partial<ScalesState>) => void;
   leftHanded: boolean;
   onToggleLeftHanded: () => void;
+  bassOnTop: boolean;
+  onToggleBassOnTop: () => void;
 }
 
 const SOLFEGE: Record<ScalesNoteKey, string> = {
@@ -81,7 +83,9 @@ export function transposeShape(shape: ShapeData, tonicPC: number): ShapeData {
   return result;
 }
 
-export function ScalesScreen({ state, onStateChange, leftHanded, onToggleLeftHanded }: ScalesScreenProps) {
+export function ScalesScreen({
+  state, onStateChange, leftHanded, onToggleLeftHanded, bassOnTop, onToggleBassOnTop,
+}: ScalesScreenProps) {
   const { tonic, scaleIdx, shapeIdx } = state;
   const [tonicModalVisible, setTonicModalVisible] = useState(false);
   const [scaleModalVisible, setScaleModalVisible] = useState(false);
@@ -143,18 +147,31 @@ export function ScalesScreen({ state, onStateChange, leftHanded, onToggleLeftHan
 
       {/* Shape fretboard */}
       <View style={styles.fretboardContainer}>
-        <ShapeFretboard shape={currentShape} tonicPC={tonicPC} leftHanded={leftHanded} />
+        <ShapeFretboard shape={currentShape} tonicPC={tonicPC} leftHanded={leftHanded} bassOnTop={bassOnTop} />
       </View>
 
       {/* Shape indicator */}
       <View style={styles.indicatorRow}>
+        <TouchableOpacity
+          style={styles.orientationToggle}
+          onPress={onToggleBassOnTop}
+          activeOpacity={0.6}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+          accessibilityRole="button"
+          accessibilityLabel={bassOnTop ? 'Orientação: corda grave em cima. Tocar para pôr embaixo' : 'Orientação: corda grave embaixo. Tocar para pôr em cima'}
+        >
+          <Text style={styles.handToggleText}>{bassOnTop ? 'Orientação ↓' : 'Orientação ↑'}</Text>
+        </TouchableOpacity>
         <Text style={styles.shapeIndicator}>{shapeIdx + 1} / {totalShapes}</Text>
         <TouchableOpacity
-          style={styles.handChip}
+          style={styles.handToggle}
           onPress={onToggleLeftHanded}
-          activeOpacity={0.8}
+          activeOpacity={0.6}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+          accessibilityRole="button"
+          accessibilityLabel={leftHanded ? 'Canhoto: tocar para mudar para destro' : 'Destro: tocar para mudar para canhoto'}
         >
-          <Text style={styles.handChipText}>{leftHanded ? 'Canhoto' : 'Destro'}</Text>
+          <Text style={styles.handToggleText}>{leftHanded ? 'Canhoto' : 'Destro'}</Text>
         </TouchableOpacity>
       </View>
 
@@ -266,7 +283,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.lightGray,
-    paddingTop: 56,
+    paddingTop: 64, // mesmo topo do Afinador/Metrônomo: títulos e "?" alinhados
     paddingHorizontal: 24,
     alignItems: 'center',
   },
@@ -275,7 +292,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.secondary.darkBlue,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: 8, // 16 − 8 do paddingTop maior: o resto da tela não desce
   },
   tonicButton: {
     width: 108,
@@ -304,7 +321,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 24,
     backgroundColor: colors.secondary.darkBlue,
-    marginBottom: 16,
+    marginBottom: 12, // igual à linha Buscar/Montar dos Acordes
     minWidth: '60%',
     alignItems: 'center',
   },
@@ -335,27 +352,37 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     marginHorizontal: -24,
   },
+  // Linha do "1 / 5", com a largura do braço (SVG_W) e centralizada como
+  // ele: o contador fica no centro; Destro/Canhoto é só texto, à direita, com
+  // posição fixa à direita, igual nos dois modos (absoluto, não empurra
+  // o 1 / 5).
   indicatorRow: {
-    flexDirection: 'column',
+    width: SVG_W,
+    alignSelf: 'center',
+    minHeight: 24,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
     marginBottom: 8,
   },
+  // Contador e os dois controles da linha: mesma fonte e cor.
   shapeIndicator: {
-    fontSize: 14,
-    color: colors.neutral.mediumGray,
-    fontWeight: '500',
-  },
-  handChip: {
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 16,
-    backgroundColor: colors.secondary.darkBlue,
-  },
-  handChipText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
-    color: colors.neutral.white,
+    color: colors.secondary.darkBlue,
+  },
+  orientationToggle: {
+    position: 'absolute',
+    left: ORIENTATION_TOGGLE_LEFT,
+  },
+  handToggle: {
+    position: 'absolute',
+    right: HAND_TOGGLE_RIGHT,
+  },
+  handToggleText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.secondary.darkBlue,
   },
   spacer: {
     flex: 1,
